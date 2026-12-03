@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Создать сюрприз — Приглашение на свидание</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fbf3ee;
+      --cream-card: #fffaf7;
+      --lace: #f3e2dc;
+      --wine: #5c1324;
+      --wine-dark: #380914;
+      --wine-mid: #7d1d35;
+      --gold: #d4af6a;
+      --ink: #2b181e;
+      --muted: #7a636a;
+      --border: rgba(92, 19, 36, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #140b0e;
+      color: var(--ink);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background: var(--cream);
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ДЕКОРАТИВНЫЙ ФОН С ЦВЕТАМИ, СЕРДЕЧКАМИ И БАНТИКАМИ */
+    .pattern-bg {
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(212, 175, 106, 0.14) 0 4px, transparent 5px),
+        radial-gradient(circle at 86% 18%, rgba(125, 29, 53, 0.08) 0 5px, transparent 6px),
+        radial-gradient(circle at 22% 76%, rgba(125, 29, 53, 0.07) 0 4px, transparent 5px),
+        radial-gradient(circle at 82% 84%, rgba(212, 175, 106, 0.14) 0 5px, transparent 6px);
+    }
+
+    .night-theme {
+      background: radial-gradient(circle at 50% 18%, #73182e 0%, #3b0b17 58%, #22050c 100%) !important;
+      color: #fff5f7 !important;
+    }
+
+    /* ВЕРХНЯЯ ПАНЕЛЬ */
+    .top-cta-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 243, 238, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-cta-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--wine);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(92, 19, 36, 0.07);
+    }
+
+    .top-sub-caption {
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ПЕРЕКЛЮЧАТЕЛЬ ДНЕВНОЙ / НОЧНОЙ */
+    .day-night-switch {
+      width: 250px;
+      margin: 14px auto 8px;
+      background: #efe2dc;
+      padding: 4px;
+      border-radius: 999px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .dn-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dn-btn.active {
+      background: #ffffff;
+      color: var(--wine);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .try-yourself-label {
+      font-family: 'Caveat', cursive;
+      font-size: 25px;
+      text-align: center;
+      color: var(--wine);
+      margin: 4px 0 6px;
+    }
+
+    /* ДЕМО-КАРТОЧКА НА ГЛАВНОЙ */
+    .demo-hero-card {
+      margin: 0 18px 18px;
+      border-radius: 26px;
+      padding: 26px 20px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #7a1930 0%, #3d0b18 70%);
+      color: #fff6f8;
+      box-shadow: 0 18px 38px rgba(42, 6, 15, 0.35);
+      border: 2px solid rgba(212, 175, 106, 0.35);
+    }
+
+    .demo-hero-card.day-mode {
+      background: linear-gradient(165deg, #fffaf7 0%, #f7e6e2 100%);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .bow-deco {
+      font-size: 22px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .demo-name-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .demo-sub {
+      font-size: 12px;
+      opacity: 0.85;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .gift-3d-box {
+      width: 112px;
+      height: 102px;
+      margin: 0 auto 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .gift-lid {
+      width: 118px;
+      height: 24px;
+      background: linear-gradient(90deg, #9e1c3b, #6e0f25);
+      border-radius: 6px;
+      border: 1px solid rgba(255, 225, 170, 0.45);
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .gift-lid::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 100%;
+      background: linear-gradient(180deg, #f3d48c, #c89d4c);
+    }
+
+    .gift-body {
+      width: 104px;
+      height: 74px;
+      background: linear-gradient(180deg, #8a1632, #4a0818);
+      border-radius: 0 0 10px 10px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-body::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 100%;
+      background: linear-gradient(180deg, #e7c375, #b88c3d);
+    }
+
+    .gift-tag {
+      position: relative;
+      z-index: 3;
+      background: #fff9f2;
+      color: var(--wine);
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 6px;
+      transform: translate(24px, -16px) rotate(-8deg);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .wine-pill-btn {
+      width: 100%;
+      max-width: 270px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 230, 200, 0.35);
+      background: linear-gradient(180deg, #8e1d38 0%, #580c1e 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .mini-wax-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      margin: 6px auto 6px;
+      background: radial-gradient(circle at 30% 30%, #e4c17a, #9e752e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5c1324;
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* СЕКЦИИ НА ГЛАВНОЙ */
+    .section-block {
+      padding: 24px 18px;
+    }
+
+    .section-kicker {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-serif-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .features-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .feat-box {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .feat-icon {
+      font-size: 20px;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+
+    .feat-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feat-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .price-card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .price-card.premium {
+      background: linear-gradient(160deg, #5e1325 0%, #370813 100%);
+      color: #ffffff;
+      border-color: rgba(212, 175, 106, 0.45);
+    }
+
+    .price-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      margin: 8px 0;
+    }
+
+    .price-num span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* 10-ШАГОВЫЙ КОНСТРУКТОР */
+    .wizard-screen {
+      display: none;
+      padding: 14px 18px 44px;
+    }
+
+    .wizard-screen.active {
+      display: block;
+    }
+
+    .wizard-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .wizard-back-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .step-progress-line {
+      height: 2px;
+      background: rgba(92, 19, 36, 0.14);
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .step-progress-fill {
+      height: 100%;
+      background: var(--wine);
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+
+    .lace-card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: 0 10px 24px rgba(92, 19, 36, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .wizard-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .wizard-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .field-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field-lbl small {
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+
+    .w-input,
+    .w-textarea {
+      width: 100%;
+      border: 1px solid rgba(92, 19, 36, 0.22);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #ffffff;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .w-input:focus,
+    .w-textarea:focus {
+      border-color: var(--wine);
+    }
+
+    .option-chip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pick-option-btn {
+      text-align: left;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .pick-option-btn.selected {
+      background: var(--wine);
+      color: #ffffff;
+      border-color: var(--wine);
+      font-weight: 600;
+    }
+
+    .places-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .place-tile {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .place-tile.selected {
+      background: var(--wine);
+      color: #ffffff;
+      border-color: var(--wine);
+    }
+
+    .wine-submit-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #8b1c37 0%, #4e0a1b 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(92, 19, 36, 0.25);
+    }
+
+    .outline-action-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--wine);
+      background: #ffffff;
+      color: var(--wine);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .summary-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .edit-link-btn {
+      background: none;
+      border: none;
+      color: var(--wine);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      flex-shrink: 0;
+    }
+
+    /* ЭКРАН ПРЕВЬЮ ПОЛУЧАТЕЛЯ */
+    .preview-overlay {
+      display: none;
+      min-height: 100dvh;
+      padding: 14px 18px 40px;
+      position: relative;
+    }
+
+    .preview-overlay.active {
+      display: block;
+    }
+
+    .preview-watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      color: rgba(125, 29, 53, 0.08);
+      transform: rotate(-28deg);
+      user-select: none;
+    }
+
+    .preview-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 15;
+      margin-bottom: 16px;
+    }
+
+    .pill-top-btn {
+      border: 1px solid var(--border);
+      background: #fff9f6;
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .p-step {
+      display: none;
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      animation: fadeStep 0.35s ease;
+    }
+
+    .p-step.active {
+      display: block;
+    }
+
+    @keyframes fadeStep {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .yes-no-stage {
+      min-height: 220px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .big-yes-btn {
+      padding: 16px 46px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(180deg, #8e1c38 0%, #4e091a 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      box-shadow: 0 10px 24px rgba(92, 19, 36, 0.28);
+    }
+
+    .runaway-no-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .envelope-seal-box {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1.55 / 1;
+      margin: 18px auto;
+      background: linear-gradient(160deg, #7d1730 0%, #460716 100%);
+      border-radius: 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 28px rgba(56, 9, 20, 0.28);
+      cursor: pointer;
+    }
+
+    .red-wax-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e5be73, #9f752d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5c1324;
+      font-size: 22px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .letter-paper-sheet {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      text-align: left;
+      font-family: 'Caveat', cursive;
+      font-size: 27px;
+      line-height: 1.35;
+      color: #2b181e;
+      min-height: 260px;
+      white-space: pre-line;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+      cursor: pointer;
+    }
+
+    .final-invite-card {
+      background: #fff9f5;
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 22px 18px;
+      border: 1px solid rgba(212, 175, 106, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body class="pattern-bg" id="mainBody">
+  <div class="phone-frame pattern-bg" id="phoneFrame">
+    <!-- ВЕРХНЯЯ КНОПКА СОЗДАТЬ СЮРПРИЗ -->
+    <div class="top-cta-bar" id="topBar">
+      <button type="button" class="top-cta-btn" id="openBuilderTopBtn">♡ Создать сюрприз</button>
+      <div class="top-sub-caption">от 59 TJS · готово за 10 минут</div>
+    </div>
+
+    <!-- ГЛАВНАЯ СТРАНИЦА (ДЕМО + КАК ЭТО РАБОТАЕТ + ЦЕНЫ) -->
+    <div id="landingView">
+      <div class="day-night-switch">
+        <button type="button" class="dn-btn" id="dayModeBtn">☀️ Дневной</button>
+        <button type="button" class="dn-btn active" id="nightModeBtn">🌙 Ночной</button>
+      </div>
+
+      <div class="try-yourself-label">попробуй сам</div>
+
+      <div class="demo-hero-card" id="demoHeroCard">
+        <span class="bow-deco">🎀</span>
+        <div class="demo-name-title" id="demoTitle">Madina,<br>у тебя сюрприз</div>
+        <p class="demo-sub">Кое-кто очень постарался.<br>Открой, когда будешь одна.</p>
+
+        <div class="gift-3d-box" id="demoGiftBox">
+          <div class="gift-lid"></div>
+          <div class="gift-body">
+            <div class="gift-tag" id="demoGiftTag">Madina</div>
+          </div>
+        </div>
+
+        <button type="button" class="wine-pill-btn" id="demoOpenBtn">Нажми, чтобы открыть</button>
+        <div class="mini-wax-seal">♡</div>
+        <div style="font-size:11px; opacity:0.75;">Это демо Премиума</div>
+      </div>
+
+      <section class="section-block">
+        <div class="section-kicker">ВНУТРИ СЮРПРИЗА</div>
+        <h2 class="section-serif-title">Что она увидит</h2>
+        <div class="features-2x2">
+          <div class="feat-box">
+            <div class="feat-icon">🎁</div>
+            <div class="feat-title">Подарок</div>
+            <div class="feat-desc">Коробка с бантом, которая открывается от касания</div>
+          </div>
+          <div class="feat-box">
+            <div class="feat-icon">🔒</div>
+            <div class="feat-title">Замок</div>
+            <div class="feat-desc">Ваш секретный вопрос, ответ знает только она</div>
+          </div>
+          <div class="feat-box">
+            <div class="feat-icon">♡</div>
+            <div class="feat-title">Главный вопрос</div>
+            <div class="feat-desc">«Нет» убегает от пальца, «Да» растёт</div>
+          </div>
+          <div class="feat-box">
+            <div class="feat-icon">✉️</div>
+            <div class="feat-title">Письмо</div>
+            <div class="feat-desc">Твой текст в конверте с сургучом</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" style="padding-top:6px;">
+        <div class="section-kicker">ТАРИФЫ И СТИЛЬ</div>
+        <h2 class="section-serif-title">Цены</h2>
+
+        <div class="price-card">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700;">Базовый</div>
+          <div class="price-num">59 <span>TJS</span></div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:14px;">Коробка, замок, вопрос Да/Нет, письмо, выбор свидания, финал</div>
+          <button type="button" class="wine-submit-btn" onclick="startWizardAt(1, 'basic')">Выбрать</button>
+        </div>
+
+        <div class="price-card premium">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700;">Премиум</div>
+          <div class="price-num" style="color:#f2d18b;">79 <span>TJS</span></div>
+          <div style="font-size:12px; opacity:0.85; margin-bottom:14px;">Всё из Базового + ночной стиль, фраза финала и расширенный выбор</div>
+          <button type="button" class="wine-pill-btn" onclick="startWizardAt(1, 'premium')">Выбрать Премиум</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 10-ШАГОВЫЙ КОНСТРУКТОР -->
+    <div class="wizard-screen" id="wizardView">
+      <div class="wizard-nav">
+        <button type="button" class="wizard-back-btn" id="wizardBackBtn">&lt; Назад</button>
+        <span id="stepCounterText">ШАГ 1 ИЗ 10</span>
+      </div>
+      <div class="step-progress-line">
+        <div class="step-progress-fill" id="stepProgressFill"></div>
+      </div>
+
+      <!-- ШАГ 1 -->
+      <div class="step-panel" data-step="1">
+        <h1 class="wizard-h1">Для кого сюрприз?</h1>
+        <p class="wizard-sub">Имена появятся на подарке и в письме.</p>
+        <div class="lace-card">
+          <div class="field-lbl"><label for="wHerName">ЕЁ ИМЯ</label></div>
+          <input type="text" id="wHerName" class="w-input" placeholder="Madina" />
+
+          <div class="field-lbl"><label for="wMyName">ТВОЁ ИМЯ, КАК ПОДПИСАТЬ ПИСЬМО</label></div>
+          <input type="text" id="wMyName" class="w-input" placeholder="Тимур" />
+
+          <div class="field-lbl"><label for="wStartDate">КОГДА ВЫ НАЧАЛИ ВСТРЕЧАТЬСЯ</label><small>необязательно</small></div>
+          <input type="date" id="wStartDate" class="w-input" />
+          <div style="font-size:11px; color:var(--muted);">Покажем «Мы вместе уже N дней» на финале</div>
+        </div>
+        <button type="button" class="wine-submit-btn" onclick="nextStep()">Далее</button>
+      </div>
+
+      <!-- ШАГ 2 -->
+      <div class="step-panel" data-step="2">
+        <h1 class="wizard-h1">Замок</h1>
+        <p class="wizard-sub">Спроси то, что знаете только вы двое.</p>
+        <div class="lace-card">
+          <div class="field-lbl"><label for="wLockQ">ВОПРОС</label></div>
+          <input type="text" id="wLockQ" class="w-input" placeholder="Свой вопрос или выбери ниже" />
+          <div class="option-chip-list" id="lockPresets">
+            <button type="button" class="pick-option-btn" onclick="setLockQ('Где мы впервые встретились?')">Где мы впервые встретились?</button>
+            <button type="button" class="pick-option-btn" onclick="setLockQ('Как я тебя называю?')">Как я тебя называю?</button>
+            <button type="button" class="pick-option-btn" onclick="setLockQ('Как зовут нашего кота?')">Как зовут нашего кота?</button>
+            <button type="button" class="pick-option-btn" onclick="setLockQ('Какой мой любимый фильм?')">Какой мой любимый фильм?</button>
+            <button type="button" class="pick-option-btn" onclick="setLockQ('Куда мы ездили летом?')">Куда мы ездили летом?</button>
+          </div>
+
+          <div class="field-lbl"><label for="wLockA">ПРАВИЛЬНЫЙ ОТВЕТ</label></div>
+          <input type="text" id="wLockA" class="w-input" placeholder="зайка" />
+
+          <div class="field-lbl"><label for="wLockHint">ПОДСКАЗКА</label><small>необязательно</small></div>
+          <input type="text" id="wLockHint" class="w-input" placeholder="Начинается на «з»..." />
+        </div>
+        <button type="button" class="wine-submit-btn" onclick="nextStep()">Далее</button>
+      </div>
+
+      <!-- ШАГ 3 -->
+      <div class="step-panel" data-step="3">
+        <h1 class="wizard-h1">Главный вопрос</h1>
+        <p class="wizard-sub">Кнопка «Нет» будет убегать от пальца, а «Да» — расти, пока она не согласится.</p>
+        <div class="lace-card">
+          <div class="field-lbl"><label for="wMainQ">ГЛАВНЫЙ ВОПРОС</label></div>
+          <input type="text" id="wMainQ" class="w-input" />
+          <div class="option-chip-list">
+            <button type="button" class="pick-option-btn" onclick="setMainQWithName('пойдёшь со мной на свидание?')">Пойдёшь со мной на свидание?</button>
+            <button type="button" class="pick-option-btn" onclick="setMainQWithName('ты простишь меня?')">Ты простишь меня?</button>
+            <button type="button" class="pick-option-btn" onclick="setMainQWithName('проведёшь со мной этот вечер?')">Проведёшь со мной этот вечер?</button>
+            <button type="button" class="pick-option-btn" onclick="setMainQWithName('устроим свидание на выходных?')">Устроим свидание на выходных?</button>
+          </div>
+        </div>
+        <button type="button" class="wine-submit-btn" onclick="nextStep()">Далее</button>
+      </div>
+
+      <!-- ШАГ 4 -->
+      <div class="step-panel" data-step="4">
+        <h1 class="wizard-h1">Твоё письмо</h1>
+        <p class="wizard-sub">Оно напечатается от руки в конверте с сургучной печатью.</p>
+        <div class="lace-card">
+          <div class="field-lbl"><label for="wLetterText">ТЕКСТ ПИСЬМА</label></div>
+          <textarea id="wLetterText" rows="7" class="w-textarea" placeholder="Напиши то, что давно хотел сказать..."></textarea>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="pick-option-btn" onclick="fillLetterExample(1)">Пример 1</button>
+            <button type="button" class="pick-option-btn" onclick="fillLetterExample(2)">Пример 2</button>
+          </div>
+        </div>
+        <button type="button" class="wine-submit-btn" onclick="nextStep()">Далее</button>
+      </div>
+
+      <!-- ШАГ 5 -->
+      <div class="step-panel" data-step="5">
+        <h1 class="wizard-h1">Выбери стиль</h1>
+        <p class="wizard-sub">Дневной светлый или ночной глубокий бордовый с золотом.</p>
+        <div class="lace-card">
+          <button type="button" class="pick-option-btn" id="pickStyleDay" onclick="chooseStyle('day')">☀️ Дневной — светлый романтический стиль</button>
+          <button type="button" class="pick-option-btn selected" id="pickStyleNight" style="margin-top:8px;" onclick="chooseStyle('night')">🌙 Ночной — глубокий бордовый и золото</button>
+        </div>
+        <button type="button" class="wine-submit-btn" onclick="nextStep()">Далее</button>
+      </div>
+
+      <!-- ШАГ 6 -->
+      <div class="step-panel" data-step="6">
+        <h1 class="wizard-h1">Варианты свидания</h1>
+        <p class="wizard-sub">Она выберет место, день и время. Ответ придёт тебе.</p>
+        <div class="lace-card">
+          <div class="field-lbl"><label>КУДА МОЖНО ПОЙТИ</label></div>
+          <div class="places-grid-2" id="placesGrid"></div>
+
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input type="text" id="customPlaceInput" class="w-input" style="margin-bottom:0;" placeholder="Свой вариант места..." />
+            <button type="button" class="pick-option-btn" style="width:auto; white-space:nowrap;" id="addCustomPlaceBtn">+ Добавить</button>
+          </div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:14px;">Вариант «Удиви меня» будет всегда.</div>
+
+          <div class="field-lbl"><label for="wDateTimeNote">КОГДА И ВО СКОЛЬКО</label></div>
+          <input type="text" id="wDateTimeNote" class="w-input" style="margin-bottom:0;" value="10 декабря · 17:30" />
+        </div>
+        <button type="button" class="wine-submit-btn" onclick="nextStep()">Далее</button>
+      </div>
+
+      <!-- ШАГ 7 -->
+      <div class="step-panel" data-step="7">
+        <h1 class="wizard-h1">Финальная фраза</h1>
+        <p class="wizard-sub">Появится на последнем экране открытки.</p>
+        <div class="lace-card">
+          <div class="field-lbl"><label for="wFinalPhrase">ФРАЗА НА ПОСЛЕДНЕМ ЭКРАНЕ</label><small>необязательно</small></div>
+          <input type="text" id="wFinalPhrase" class="w-input" />
+          <div class="option-chip-list">
+            <button type="button" class="pick-option-btn" onclick="setFinalPhraseWithName('Я люблю тебя,')">Я люблю тебя</button>
+            <button type="button" class="pick-option-btn" onclick="setFinalPhraseWithName('Ты моё счастье,')">Ты моё счастье</button>
+            <button type="button" class="pick-option-btn" onclick="setFinalPhraseWithName('Спасибо, что ты есть,')">Спасибо, что ты есть</button>
+            <button type="button" class="pick-option-btn" onclick="setFinalPhraseWithName('До встречи,')">До встречи</button>
+          </div>
+        </div>
+        <button type="button" class="wine-submit-btn" onclick="nextStep()">Далее</button>
+      </div>
+
+      <!-- ШАГ 8 -->
+      <div class="step-panel" data-step="8">
+        <h1 class="wizard-h1">Твои контакты</h1>
+        <p class="wizard-sub">Чтобы она могла написать тебе прямо из сюрприза.</p>
+        <div class="lace-card">
+          <div class="field-lbl"><label for="wContactName">КАК ТЕБЯ ЗОВУТ</label></div>
+          <input type="text" id="wContactName" class="w-input" placeholder="KHURSHED" />
+
+          <div class="field-lbl"><label for="wTgUser">TELEGRAM-ЮЗЕРНЕЙМ</label></div>
+          <input type="text" id="wTgUser" class="w-input" placeholder="xurwed07" />
+
+          <div class="field-lbl"><label for="wPhone">ТЕЛЕФОН</label><small>необязательно</small></div>
+          <input type="tel" id="wPhone" class="w-input" placeholder="+992 ..." />
+        </div>
+        <button type="button" class="wine-submit-btn" onclick="nextStep()">Далее</button>
+      </div>
+
+      <!-- ШАГ 9 -->
+      <div class="step-panel" data-step="9">
+        <h1 class="wizard-h1">Проверь данные</h1>
+        <p class="wizard-sub">Можно отредактировать любой шаг перед запуском.</p>
+        <div class="lace-card" id="summaryCard"></div>
+        <button type="button" class="wine-submit-btn" onclick="nextStep()">Перейти к оформлению</button>
+      </div>
+
+      <!-- ШАГ 10 -->
+      <div class="step-panel" data-step="10">
+        <h1 class="wizard-h1">Оформление</h1>
+        <p class="wizard-sub">Создайте готовую ссылку для отправки или проверьте через «Превью».</p>
+        <div class="lace-card">
+          <div class="field-lbl"><label>К ОПЛАТЕ</label></div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:700; margin-bottom:10px;">59 <span style="font-family:'Montserrat',sans-serif; font-size:13px;">TJS</span></div>
+          <div style="font-size:12px; color:var(--muted); line-height:1.5;">
+            1. Нажмите «Создать ссылку» — сформируется персональная ссылка с настройками.<br>
+            2. Откройте «Превью», чтобы пройти весь сценарий глазами получателя.<br>
+            3. Отправьте ссылку в Telegram, WhatsApp или Instagram.
+          </div>
+        </div>
+
+        <button type="button" class="wine-submit-btn" id="generateClientLinkBtn">Создать ссылку</button>
+        <button type="button" class="outline-action-btn" id="openLivePreviewBtn">Открыть Превью</button>
+
+        <div id="clientLinkBox" style="display:none; margin-top:14px;" class="lace-card">
+          <div class="field-lbl"><label>ВАША ССЫЛКА</label></div>
+          <div id="clientLinkValue" style="font-size:11.5px; word-break:break-all; color:var(--wine); font-weight:600; margin-bottom:10px;"></div>
+          <button type="button" class="wine-submit-btn" id="copyClientLinkBtn" style="padding:11px; font-size:12px;">Скопировать ссылку</button>
+          <button type="button" class="outline-action-btn" id="shareClientLinkBtn" style="padding:10px; font-size:12px;">Поделиться 💌</button>
+        </div>
+        <div id="wizardStatus" style="text-align:center; font-size:12px; color:var(--wine); margin-top:10px; font-weight:600;"></div>
+      </div>
+    </div>
+
+    <!-- РЕЖИМ ПРЕВЬЮ (КАК ВИДИТ ПОЛУЧАТЕЛЬ) -->
+    <div class="preview-overlay pattern-bg" id="previewView">
+      <div class="preview-watermark">ПРЕВЬЮ</div>
+
+      <div class="preview-topbar">
+        <button type="button" class="pill-top-btn" id="closePreviewBtn">× Закрыть</button>
+        <button type="button" class="pill-top-btn" id="previewDayNightBtn">🌙 Ночь</button>
+        <span class="pill-top-btn" style="cursor:default;">Превью</span>
+      </div>
+
+      <!-- ПРЕВЬЮ 1: ПОДАРОК -->
+      <div class="p-step active" id="pStep1">
+        <span class="bow-deco">🎀</span>
+        <div class="demo-name-title" id="pGreetingTitle">Madina,<br>у тебя сюрприз</div>
+        <p class="demo-sub">Кое-кто очень постарался.<br>Открой, когда будешь одна.</p>
+
+        <div class="gift-3d-box" onclick="goPreviewStep(2)">
+          <div class="gift-lid"></div>
+          <div class="gift-body">
+            <div class="gift-tag" id="pGiftTag">Madina</div>
+          </div>
+        </div>
+
+        <button type="button" class="wine-pill-btn" onclick="goPreviewStep(2)">Нажми, чтобы открыть</button>
+      </div>
+
+      <!-- ПРЕВЬЮ 2: ЗАМОК -->
+      <div class="p-step" id="pStep2">
+        <div style="font-size:38px; margin-bottom:8px;">🔒</div>
+        <h2 class="section-serif-title" style="margin-bottom:6px;">Сначала докажи,<br>что это ты</h2>
+        <div style="font-size:11px; color:var(--muted); margin-bottom:4px;" id="pAskerText">KHURSHED спрашивает</div>
+        <div style="font-family:'Caveat',cursive; font-size:28px; margin-bottom:14px;" id="pLockQuestion">Как я тебя называю?</div>
+        <input type="text" id="pLockInput" class="w-input" style="text-align:center;" placeholder="Напиши, как помнишь" />
+        <div id="pLockHintText" style="font-size:11px; color:var(--muted); margin-bottom:12px;"></div>
+        <button type="button" class="wine-submit-btn" id="pUnlockBtn">Открыть замок</button>
+        <div id="pLockFeedback" style="font-size:12px; color:var(--wine); margin-top:8px; font-weight:600;"></div>
+      </div>
+
+      <!-- ПРЕВЬЮ 3: ГЛАВНЫЙ ВОПРОС (УБЕГАЮЩАЯ КНОПКА НЕТ) -->
+      <div class="p-step" id="pStep3">
+        <div style="font-size:20px; color:var(--wine); margin-bottom:8px;">♡</div>
+        <h2 class="section-serif-title" id="pMainQuestionTitle" style="font-size:30px;">Madina, пойдёшь со мной на свидание?</h2>
+        <p style="font-size:12px; color:var(--muted); font-style:italic;">Отвечай честно. Почти.</p>
+
+        <div class="yes-no-stage" id="yesNoStage">
+          <button type="button" class="big-yes-btn" id="pYesBtn" onclick="goPreviewStep(4)">Да</button>
+          <button type="button" class="runaway-no-btn" id="pNoBtn">Нет</button>
+        </div>
+      </div>
+
+      <!-- ПРЕВЬЮ 4: КОНВЕРТ С ПЕЧАТЬЮ -->
+      <div class="p-step" id="pStep4">
+        <div style="font-family:'Caveat',cursive; font-size:32px; color:var(--wine);">Тебе письмо</div>
+        <div class="envelope-seal-box" onclick="startPreviewLetter()">
+          <div class="red-wax-seal">♡</div>
+        </div>
+        <div style="font-size:12px; color:var(--muted); font-style:italic;">сломай печать</div>
+      </div>
+
+      <!-- ПРЕВЬЮ 5: РУКОПИСНОЕ ПИСЬМО -->
+      <div class="p-step" id="pStep5">
+        <div class="letter-paper-sheet" id="pLetterSheet" onclick="finishLetterImmediately()"></div>
+        <div style="font-size:11px; color:var(--muted); margin-top:8px;">Нажми на письмо, чтобы дочитать сразу</div>
+        <button type="button" class="wine-submit-btn" style="margin-top:14px;" onclick="goPreviewStep(6)">Далее</button>
+      </div>
+
+      <!-- ПРЕВЬЮ 6: ВЫБОР МЕСТА, ДНЯ И ВРЕМЕНИ -->
+      <div class="p-step" id="pStep6">
+        <h2 class="section-serif-title" style="margin-bottom:4px;">Куда пойдём?</h2>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">Выбирай что угодно, остальное на мне</p>
+        <div id="pChoicesContainer" class="option-chip-list"></div>
+
+        <div class="field-lbl" style="margin-top:12px;"><label for="pChosenDay">КОГДА ТЕБЕ УДОБНО?</label></div>
+        <select id="pChosenDay" class="w-input">
+          <option value="8 декабря · вторник">8 декабря · вторник</option>
+          <option value="9 декабря · среда">9 декабря · среда</option>
+          <option value="10 декабря · четверг" selected>10 декабря · четверг</option>
+          <option value="11 декабря · пятница">11 декабря · пятница</option>
+        </select>
+
+        <div class="field-lbl"><label for="pChosenTime">ВО СКОЛЬКО?</label></div>
+        <select id="pChosenTime" class="w-input">
+          <option value="17:00">17:00</option>
+          <option value="17:30" selected>17:30</option>
+          <option value="18:00">18:00</option>
+          <option value="19:30">19:30</option>
+        </select>
+
+        <button type="button" class="wine-submit-btn" onclick="buildFinalCardAndGo()">Договорились!</button>
+      </div>
+
+      <!-- ПРЕВЬЮ 7: ФИНАЛЬНАЯ ОТКРЫТКА -->
+      <div class="p-step" id="pStep7">
+        <div style="font-family:'Great Vibes',cursive; font-size:40px; color:var(--wine); margin-bottom:10px;" id="pFinalHeading">Ты моё счастье, Madina</div>
+
+        <div class="final-invite-card">
+          <div style="font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--wine); margin-bottom:6px;">Наше свидание</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; margin-bottom:8px;" id="pFinalPlace">Удиви меня</div>
+          <div style="font-size:12.5px; color:var(--muted);" id="pFinalWhen">10 декабря · 17:30</div>
+          <div style="font-size:11.5px; color:var(--wine); font-weight:600; margin-top:8px;">Сюрприз, он всё придумал</div>
+        </div>
+
+        <button type="button" class="wine-submit-btn" id="pTelegramBtn">✈ Написать ему в Telegram</button>
+        <button type="button" class="outline-action-btn" id="pCalendarBtn">В календарь</button>
+        <button type="button" class="outline-action-btn" onclick="goPreviewStep(1)">Начать сначала</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // БАЗОВЫЕ ВАРИАНТЫ МЕСТ СВИДАНИЯ (легко расширять дальше)
+    const DEFAULT_PLACES = [
+      { id: "dinner", label: "🍽 Ужин" },
+      { id: "cafe", label: "☕ Кафе" },
+      { id: "cinema", label: "🎬 Кино" },
+      { id: "park", label: "🌳 Прогулка в парке" },
+      { id: "home", label: "🏠 Остаться дома" },
+      { id: "shopping", label: "🛍 Шопинг" },
+      { id: "bowling", label: "🎳 Боулинг" },
+      { id: "surprise", label: "✨ Удиви меня" }
+    ];
+
+    const state = {
+      style: "night",
+      herName: "Madina",
+      myName: "Тимур",
+      startDate: "",
+      lockQ: "Как я тебя называю?",
+      lockA: "зайка",
+      lockHint: "",
+      mainQ: "Madina, пойдёшь со мной на свидание?",
+      letterText: "у меня для тебя срочное сообщение. Учёные доказали: если долго не видеть любимую девушку, начинаешь скучать даже по её «я уже выхожу» (которое значит «через сорок минут»).\n\nПоэтому я решил не рисковать и пригласить тебя на свидание.",
+      places: DEFAULT_PLACES.map((p) => ({ ...p })),
+      selectedPlaceLabel: "Удиви меня",
+      dateTimeNote: "10 декабря · 17:30",
+      finalPhrase: "Ты моё счастье, Madina",
+      contactName: "KHURSHED",
+      tgUser: "xurwed07",
+      phone: ""
+    };
+
+    let currentStep = 1;
+    let noDodgeCount = 0;
+    let letterTimer = null;
+    let fullLetterString = "";
+
+    const landingView = document.getElementById("landingView");
+    const wizardView = document.getElementById("wizardView");
+    const previewView = document.getElementById("previewView");
+    const topBar = document.getElementById("topBar");
+    const demoHeroCard = document.getElementById("demoHeroCard");
+
+    function applyThemeStyle(mode) {
+      state.style = mode;
+      const isNight = mode === "night";
+      document.getElementById("dayModeBtn").classList.toggle("active", !isNight);
+      document.getElementById("nightModeBtn").classList.toggle("active", isNight);
+      demoHeroCard.classList.toggle("day-mode", !isNight);
+      document.getElementById("previewDayNightBtn").textContent = isNight ? "☀️ День" : "🌙 Ночь";
+    }
+
+    document.getElementById("dayModeBtn").addEventListener("click", () => applyThemeStyle("day"));
+    document.getElementById("nightModeBtn").addEventListener("click", () => applyThemeStyle("night"));
+    document.getElementById("previewDayNightBtn").addEventListener("click", () => {
+      applyThemeStyle(state.style === "night" ? "day" : "night");
+    });
+
+    function startWizardAt(step) {
+      landingView.style.display = "none";
+      previewView.classList.remove("active");
+      wizardView.classList.add("active");
+      topBar.style.display = "none";
+      syncInputsFromState();
+      goToWizardStep(step);
+    }
+
+    document.getElementById("openBuilderTopBtn").addEventListener("click", () => startWizardAt(1));
+    document.getElementById("demoOpenBtn").addEventListener("click", () => startWizardAt(1));
+    document.getElementById("demoGiftBox").addEventListener("click", () => startWizardAt(1));
+
+    function goToWizardStep(step) {
+      currentStep = Math.max(1, Math.min(10, step));
+      document.querySelectorAll(".step-panel").forEach((el) => {
+        el.classList.toggle("active", Number(el.dataset.step) === currentStep);
+        el.style.display = Number(el.dataset.step) === currentStep ? "block" : "none";
+      });
+      document.getElementById("stepCounterText").textContent = `ШАГ ${currentStep} ИЗ 10`;
+      document.getElementById("stepProgressFill").style.width = `${currentStep * 10}%`;
+      if (currentStep === 9) renderSummary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncInputsFromState() {
+      document.getElementById("wHerName").value = state.herName;
+      document.getElementById("wMyName").value = state.myName;
+      document.getElementById("wStartDate").value = state.startDate;
+      document.getElementById("wLockQ").value = state.lockQ;
+      document.getElementById("wLockA").value = state.lockA;
+      document.getElementById("wLockHint").value = state.lockHint;
+      document.getElementById("wMainQ").value = state.mainQ;
+      document.getElementById("wLetterText").value = state.letterText;
+      document.getElementById("wDateTimeNote").value = state.dateTimeNote;
+      document.getElementById("wFinalPhrase").value = state.finalPhrase;
+      document.getElementById("wContactName").value = state.contactName;
+      document.getElementById("wTgUser").value = state.tgUser;
+      document.getElementById("wPhone").value = state.phone;
+      renderPlacesGrid();
+    }
+
+    function saveInputsToState() {
+      const her = document.getElementById("wHerName").value.trim();
+      if (her) {
+        state.herName = her;
+        document.getElementById("demoTitle").innerHTML = `${her},<br>у тебя сюрприз`;
+        document.getElementById("demoGiftTag").textContent = her;
+      }
+      const mine = document.getElementById("wMyName").value.trim();
+      if (mine) state.myName = mine;
+      state.startDate = document.getElementById("wStartDate").value;
+      state.lockQ = document.getElementById("wLockQ").value.trim() || state.lockQ;
+      state.lockA = document.getElementById("wLockA").value.trim() || state.lockA;
+      state.lockHint = document.getElementById("wLockHint").value.trim();
+      state.mainQ = document.getElementById("wMainQ").value.trim() || `${state.herName}, пойдёшь со мной на свидание?`;
+      state.letterText = document.getElementById("wLetterText").value.trim() || state.letterText;
+      state.dateTimeNote = document.getElementById("wDateTimeNote").value.trim() || state.dateTimeNote;
+      state.finalPhrase = document.getElementById("wFinalPhrase").value.trim() || `Ты моё счастье, ${state.herName}`;
+      state.contactName = document.getElementById("wContactName").value.trim() || state.myName;
+      state.tgUser = document.getElementById("wTgUser").value.trim().replace(/^@/, "");
+      state.phone = document.getElementById("wPhone").value.trim();
+    }
+
+    function nextStep() {
+      saveInputsToState();
+      if (currentStep < 10) goToWizardStep(currentStep + 1);
+    }
+
+    document.getElementById("wizardBackBtn").addEventListener("click", () => {
+      saveInputsToState();
+      if (currentStep > 1) {
+        goToWizardStep(currentStep - 1);
+      } else {
+        wizardView.classList.remove("active");
+        landingView.style.display = "block";
+        topBar.style.display = "block";
+      }
+    });
+
+    function setLockQ(q) {
+      document.getElementById("wLockQ").value = q;
+      state.lockQ = q;
+    }
+
+    function setMainQWithName(tail) {
+      const name = document.getElementById("wHerName").value.trim() || state.herName;
+      const full = `${name}, ${tail}`;
+      document.getElementById("wMainQ").value = full;
+      state.mainQ = full;
+    }
+
+    function fillLetterExample(num) {
+      const text = num === 1
+        ? "Знаешь, я долго выбирал слова для этого письма и понял, что красивые слова не нужны. Нужны честные.\n\nС тобой мне спокойнее. Рядом с тобой даже обычный вторник становится праздником."
+        : "Официально. С подготовкой, с сюрпризом и с этим письмом.\n\nОбещаю: приду вовремя, надену то, что тебе нравится, и отдам тебе последний кусочек десерта.";
+      document.getElementById("wLetterText").value = text;
+      state.letterText = text;
+    }
+
+    function chooseStyle(mode) {
+      applyThemeStyle(mode);
+      document.getElementById("pickStyleDay").classList.toggle("selected", mode === "day");
+      document.getElementById("pickStyleNight").classList.toggle("selected", mode === "night");
+    }
+
+    function renderPlacesGrid() {
+      const grid = document.getElementById("placesGrid");
+      grid.innerHTML = "";
+      state.places.forEach((p) => {
+        const div = document.createElement("button");
+        div.type = "button";
+        div.className = "place-tile" + (p.label.includes(state.selectedPlaceLabel) ? " selected" : "");
+        div.textContent = p.label;
+        div.addEventListener("click", () => {
+          state.selectedPlaceLabel = p.label.replace(/^[^\s]+\s/, "");
+          renderPlacesGrid();
+        });
+        grid.appendChild(div);
+      });
+    }
+
+    document.getElementById("addCustomPlaceBtn").addEventListener("click", () => {
+      const inp = document.getElementById("customPlaceInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      state.places.push({ id: "custom_" + Date.now(), label: "📍 " + val });
+      state.selectedPlaceLabel = val;
+      inp.value = "";
+      renderPlacesGrid();
+    });
+
+    function setFinalPhraseWithName(prefix) {
+      const name = document.getElementById("wHerName").value.trim() || state.herName;
+      const phrase = `${prefix} ${name}`;
+      document.getElementById("wFinalPhrase").value = phrase;
+      state.finalPhrase = phrase;
+    }
+
+    function renderSummary() {
+      const card = document.getElementById("summaryCard");
+      card.innerHTML = `
+        <div class="summary-row"><div><strong>ДЛЯ</strong><br><small>${state.herName} · подпись «${state.myName}»</small></div><button type="button" class="edit-link-btn" onclick="goToWizardStep(1)">Изменить</button></div>
+        <div class="summary-row"><div><strong>ЗАМОК</strong><br><small>${state.lockQ} (ответ: ${state.lockA})</small></div><button type="button" class="edit-link-btn" onclick="goToWizardStep(2)">Изменить</button></div>
+        <div class="summary-row"><div><strong>ВОПРОС</strong><br><small>${state.mainQ}</small></div><button type="button" class="edit-link-btn" onclick="goToWizardStep(3)">Изменить</button></div>
+        <div class="summary-row"><div><strong>ПИСЬМО</strong><br><small>${state.letterText.length} символов</small></div><button type="button" class="edit-link-btn" onclick="goToWizardStep(4)">Изменить</button></div>
+        <div class="summary-row"><div><strong>ВАРИАНТЫ</strong><br><small>${state.places.map((p) => p.label).join(", ")}</small></div><button type="button" class="edit-link-btn" onclick="goToWizardStep(6)">Изменить</button></div>
+        <div class="summary-row"><div><strong>КОНТАКТЫ</strong><br><small>${state.contactName}${state.tgUser ? ", @" + state.tgUser : ""}</small></div><button type="button" class="edit-link-btn" onclick="goToWizardStep(8)">Изменить</button></div>
+      `;
+    }
+
+    function buildShareUrl() {
+      saveInputsToState();
+      const json = JSON.stringify(state);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      const b64 = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      return `${window.location.href.split("?")[0]}?s=${encodeURIComponent(b64)}`;
+    }
+
+    document.getElementById("generateClientLinkBtn").addEventListener("click", () => {
+      const url = buildShareUrl();
+      document.getElementById("clientLinkValue").textContent = url;
+      document.getElementById("clientLinkBox").style.display = "block";
+      document.getElementById("wizardStatus").textContent = "Ссылка для клиента создана!";
+    });
+
+    document.getElementById("copyClientLinkBtn").addEventListener("click", async () => {
+      const url = document.getElementById("clientLinkValue").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(url);
+        document.getElementById("wizardStatus").textContent = "Ссылка скопирована!";
+      } catch {
+        document.getElementById("wizardStatus").textContent = "Скопируйте ссылку вручную.";
+      }
+    });
+
+    document.getElementById("shareClientLinkBtn").addEventListener("click", async () => {
+      const url = document.getElementById("clientLinkValue").textContent.trim();
+      if (navigator.share) {
+        try { await navigator.share({ title: "Сюрприз для тебя", url }); return; } catch {}
+      }
+      try { await navigator.clipboard.writeText(url); } catch {}
+    });
+
+    // ПРЕВЬЮ
+    function goPreviewStep(num) {
+      document.querySelectorAll(".p-step").forEach((s) => s.classList.remove("active"));
+      document.getElementById("pStep" + num).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("openLivePreviewBtn").addEventListener("click", () => {
+      saveInputsToState();
+      wizardView.classList.remove("active");
+      previewView.classList.add("active");
+      noDodgeCount = 0;
+      document.getElementById("pYesBtn").style.transform = "scale(1)";
+      document.getElementById("pNoBtn").style.transform = "translate(0, 0)";
+      document.getElementById("pGreetingTitle").innerHTML = `${state.herName},<br>у тебя сюрприз`;
+      document.getElementById("pGiftTag").textContent = state.herName;
+      document.getElementById("pAskerText").textContent = `${state.contactName} спрашивает`;
+      document.getElementById("pLockQuestion").textContent = state.lockQ;
+      document.getElementById("pLockHintText").textContent = state.lockHint ? `Подсказка: ${state.lockHint}` : "";
+      document.getElementById("pLockInput").value = "";
+      document.getElementById("pLockFeedback").textContent = "";
+      document.getElementById("pMainQuestionTitle").textContent = state.mainQ;
+
+      const cBox = document.getElementById("pChoicesContainer");
+      cBox.innerHTML = "";
+      state.places.forEach((p, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pick-option-btn" + (idx === state.places.length - 1 ? " selected" : "");
+        btn.textContent = p.label;
+        btn.addEventListener("click", () => {
+          cBox.querySelectorAll(".pick-option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          state.selectedPlaceLabel = p.label.replace(/^[^\s]+\s/, "");
+        });
+        cBox.appendChild(btn);
+      });
+
+      goPreviewStep(1);
+    });
+
+    document.getElementById("closePreviewBtn").addEventListener("click", () => {
+      previewView.classList.remove("active");
+      wizardView.classList.add("active");
+    });
+
+    document.getElementById("pUnlockBtn").addEventListener("click", () => {
+      const val = document.getElementById("pLockInput").value.trim().toLowerCase();
+      const expected = state.lockA.trim().toLowerCase();
+      if (!val || val === expected) {
+        goPreviewStep(3);
+      } else {
+        document.getElementById("pLockFeedback").textContent = `Попробуй ещё раз (подсказка: ответ «${state.lockA}» в превью)`;
+      }
+    });
+
+    const pNoBtn = document.getElementById("pNoBtn");
+    const pYesBtn = document.getElementById("pYesBtn");
+    function dodgeNoButton(e) {
+      e.preventDefault();
+      noDodgeCount += 1;
+      const dx = (Math.random() > 0.5 ? 1 : -1) * (45 + Math.random() * 55);
+      const dy = (Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 40);
+      pNoBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+      pNoBtn.textContent = noDodgeCount > 2 ? "Ну пожалуйста" : "Нет";
+      const scale = Math.min(1.45, 1 + noDodgeCount * 0.08);
+      pYesBtn.style.transform = `scale(${scale})`;
+    }
+    pNoBtn.addEventListener("pointerenter", dodgeNoButton);
+    pNoBtn.addEventListener("click", dodgeNoButton);
+
+    function startPreviewLetter() {
+      goPreviewStep(5);
+      clearInterval(letterTimer);
+      fullLetterString = `${state.herName},\n${state.letterText}\n\nТвой ${state.myName}`;
+      const sheet = document.getElementById("pLetterSheet");
+      sheet.textContent = "";
+      let idx = 0;
+      letterTimer = setInterval(() => {
+        sheet.textContent += fullLetterString[idx];
+        idx += 1;
+        if (idx >= fullLetterString.length) clearInterval(letterTimer);
+      }, 28);
+    }
+
+    function finishLetterImmediately() {
+      clearInterval(letterTimer);
+      document.getElementById("pLetterSheet").textContent = fullLetterString;
+    }
+
+    function buildFinalCardAndGo() {
+      const day = document.getElementById("pChosenDay").value;
+      const time = document.getElementById("pChosenTime").value;
+      document.getElementById("pFinalHeading").textContent = state.finalPhrase;
+      document.getElementById("pFinalPlace").textContent = state.selectedPlaceLabel;
+      document.getElementById("pFinalWhen").textContent = `${day} · ${time}`;
+      goPreviewStep(7);
+    }
+
+    document.getElementById("pTelegramBtn").addEventListener("click", () => {
+      const msg = `Привет! Я открыла сюрприз. Выбрала: ${state.selectedPlaceLabel}, ${document.getElementById("pChosenDay").value} в ${document.getElementById("pChosenTime").value}!`;
+      if (state.tgUser) {
+        window.open(`https://t.me/${state.tgUser}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      } else if (navigator.share) {
+        navigator.share({ text: msg }).catch(() => {});
+      }
+    });
+
+    document.getElementById("pCalendarBtn").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "BEGIN:VEVENT",
+        "SUMMARY:Свидание — " + state.selectedPlaceLabel,
+        "DESCRIPTION:" + document.getElementById("pFinalWhen").textContent,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "date-surprise.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Загрузка настроек по ссылке ?s=... если клиент открыл готовую ссылку
+    (function initFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("s");
+      if (!raw) return;
+      try {
+        const b64 = decodeURIComponent(raw).replace(/-/g, "+").replace(/_/g, "/");
+        const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+        const bin = atob(b64 + pad);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+        const parsed = JSON.parse(new TextDecoder().decode(bytes));
+        Object.assign(state, parsed);
+        applyThemeStyle(state.style || "night");
+        startWizardAt(1);
+        document.getElementById("openLivePreviewBtn").click();
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
